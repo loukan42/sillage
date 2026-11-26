@@ -1,10 +1,30 @@
 import { execSync } from 'node:child_process'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig, type ProxyOptions } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 const SERVER_PORT = process.env.SILLAGE_PORT ?? '7317'
+
+/*
+ * `pnpm dev:desktop` runs the API with the desktop profile, which only answers requests addressed
+ * to its own origin (Host and Origin on its port: see apps/server/src/http/local-origin.ts). Behind
+ * Vite the browser talks to :5317, so the proxy presents the API's own address instead. Dev only.
+ */
+const DESKTOP_PROFILE = process.env.SILLAGE_DEV_PROFILE === 'desktop'
+const apiOrigin = `http://127.0.0.1:${SERVER_PORT}`
+const asApiOrigin: Pick<ProxyOptions, 'changeOrigin' | 'configure'> = {
+  changeOrigin: DESKTOP_PROFILE,
+  configure: DESKTOP_PROFILE
+    ? (proxy) => {
+        const rewrite = (request: { getHeader: (name: string) => unknown; setHeader: (name: string, value: string) => void }) => {
+          if (request.getHeader('origin')) request.setHeader('origin', apiOrigin)
+        }
+        proxy.on('proxyReq', rewrite)
+        proxy.on('proxyReqWs', rewrite)
+      }
+    : undefined,
+}
 
 // Same resolution as apps/server/tsup.config.ts: release CI tag, git describe for local builds,
 // `dev` outside a repository.
@@ -80,12 +100,14 @@ export default defineConfig({
       '/s/': {
         target: `http://127.0.0.1:${SERVER_PORT}`,
         changeOrigin: false,
+        ...asApiOrigin,
       },
       '/api': {
         target: `http://127.0.0.1:${SERVER_PORT}`,
         // The server compares browser Origin with Host, including Vite's port.
         changeOrigin: false,
         ws: true,
+        ...asApiOrigin,
       },
     },
   },
