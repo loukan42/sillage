@@ -1,4 +1,5 @@
 import { PushControls } from '../components/PushControls'
+import { TurnSoundControls } from '../components/TurnSoundControls'
 import { SectionHeader } from './SettingsPage'
 import { useTranslate } from '../lib/i18n'
 
@@ -10,6 +11,7 @@ export function NotificationsSection() {
         title={t('settings.section.notifications')}
         description={t('settings.notifications.deviceScope')}
       />
+      <TurnSoundControls />
       <PushControls />
     </div>
   )

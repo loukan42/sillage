@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from '
 import { useQueryClient } from '@tanstack/react-query'
 import type { ConversationDto, ConversationMetrics, ConversationStatus } from '@sillage/protocol'
 import { wsClient } from './ws-client'
+import { needsPerson, notifyTurnSound } from './turn-sound'
 
 /**
  * Socket-pushed statuses outside the REST cache. The conversation list is a snapshot taken at load
@@ -199,6 +200,7 @@ export function useStatusFeed(): void {
           void queryClient.invalidateQueries({ queryKey: ['cards'] })
           void queryClient.invalidateQueries({ queryKey: ['card-tags'] })
         }
+        if (needsPerson({ previous, status, wasBusy, busy })) notifyTurnSound()
         if (busy) settledAt.delete(conversationId)
         if (busy || wasBusy || (seqs.get(conversationId) ?? 0) !== lastNotableSeq) activity.set(conversationId, Date.now())
         statuses.set(conversationId, status)

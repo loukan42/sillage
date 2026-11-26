@@ -18,3 +18,6 @@ data/
 
 # Screenshots left by local verification runs
 /.artifacts/
+
+# Personal sound clip (third-party audio): kept local, not published with the fork
+/apps/web/public/sounds/*.mp3
