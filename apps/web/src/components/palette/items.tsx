@@ -34,6 +34,7 @@ import {
   SquareKanban,
   Sun,
   Ticket,
+  Palette,
 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import type {
@@ -351,6 +352,7 @@ function generalItems(sources: PaletteSources): PaletteItem[] {
     light: <Sun size={ICON} />,
     dark: <Moon size={ICON} />,
     'dark-contrast': <Contrast size={ICON} />,
+    harnais: <Palette size={ICON} />,
   }
   const commands = [
     command('new-project', t('shell.projects.add'), <FolderPlus size={ICON} />, { type: 'navigate', to: '/projects/new' }),

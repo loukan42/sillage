@@ -18,6 +18,7 @@ const THEME_ICONS: Record<Theme, ReactNode> = {
   light: <Sun size={15} />,
   dark: <Moon size={15} />,
   'dark-contrast': <Contrast size={15} />,
+  harnais: <Palette size={15} />,
 }
 
 const CATEGORIES = [
@@ -137,7 +138,7 @@ export function AppearanceSection() {
              * The contrast theme is neutral by design: hue and intensity do nothing; only
              * brightness has an effect.
              */}
-            {theme === 'dark-contrast' ? <AppearanceControls appearance={appearance} keys={['lift']} /> : (
+            {theme === 'dark-contrast' || theme === 'harnais' ? <AppearanceControls appearance={appearance} keys={theme === 'harnais' ? ['hue', 'lift'] : ['lift']} /> : (
               <>
                 <AppearancePresets appearance={appearance} theme={theme} />
                 <details className="border-t border-line pt-2">

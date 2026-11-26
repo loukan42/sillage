@@ -312,7 +312,8 @@
   --git-rail-5: #9aabed;
   --git-rail-6: #b2c66a;
 }
-[data-theme='light'] .git-workspace {
+[data-theme='light'] .git-workspace,
+[data-theme='harnais'] .git-workspace {
   --git-rail-0: #286ab7;
   --git-rail-1: #8b4aaa;
   --git-rail-2: #1c806c;

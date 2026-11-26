@@ -1,4 +1,4 @@
-import { Contrast, Moon, Sun } from 'lucide-react'
+import { Contrast, Moon, Palette, Sun } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useAppearance } from '../../lib/appearance'
 import { useTranslate } from '../../lib/i18n'
@@ -13,6 +13,7 @@ const THEME_ICONS: Record<Theme, ReactNode> = {
   light: <Sun size={15} />,
   dark: <Moon size={15} />,
   'dark-contrast': <Contrast size={15} />,
+  harnais: <Palette size={15} />,
 }
 
 /**
@@ -32,7 +33,7 @@ export function AppearanceStep({ nav }: StepProps) {
       <StepTitle title={t('onboarding.appearance.title')} lead={t('onboarding.appearance.lead')} />
 
       <Question label={t('onboarding.appearance.theme')}>
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {THEMES.map((option) => (
             <button
               key={option}
@@ -52,7 +53,7 @@ export function AppearanceStep({ nav }: StepProps) {
       </Question>
 
       {/* High contrast is neutral by design; hue and ambience would have no effect. */}
-      {theme === 'dark-contrast' ? null : (
+      {theme === 'dark-contrast' || theme === 'harnais' ? null : (
         <>
           <AppearancePresets appearance={appearance} theme={theme} />
           <AppearanceControls appearance={appearance} keys={['hue']} swatches={false} />

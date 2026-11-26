@@ -17,7 +17,8 @@
   --sg-message-contrast: 0.45;
 }
 
-:root[data-theme='light'] {
+:root[data-theme='light'],
+:root[data-theme='harnais'] {
   --sg-hue: 318;
 
   /*
@@ -84,6 +85,42 @@
   --sg-shadow-sm: 0 1px 2px oklch(0.3 0.08 var(--sg-hue) / 0.09);
   --sg-shadow-md: 0 4px 16px oklch(0.3 0.08 var(--sg-hue) / 0.12);
   --sg-shadow-lg: 0 12px 32px oklch(0.3 0.08 var(--sg-hue) / 0.16);
+}
+
+/*
+ * Harnais: sober, light, almost neutral. Surfaces are warm grays that ignore the hue and tint
+ * sliders (only the accent follows `--sg-hue`, blue by default), text is near-black, status colors
+ * are shared with the light theme. Flat: no gradients, light shadows. The light block above
+ * supplies what is theme-independent (reading comfort, syntax palette, status colors).
+ */
+:root[data-theme='harnais'] {
+  --sg-hue: 264;
+
+  --sg-canvas: oklch(calc(0.972 + var(--sg-lift)) 0.003 100);
+  --sg-surface: oklch(calc(0.995 + var(--sg-lift)) 0.002 100);
+  --sg-surface-high: oklch(calc(0.955 + var(--sg-lift)) 0.004 100);
+  --sg-sunken: oklch(calc(0.94 + var(--sg-lift)) 0.005 100);
+
+  --sg-ink: oklch(0.2 0.004 100);
+  --sg-ink-soft: oklch(0.4 0.006 100);
+  --sg-ink-faint: oklch(0.5 0.008 100);
+
+  --sg-accent: oklch(0.52 0.19 var(--sg-hue));
+  --sg-accent-hover: oklch(0.46 0.19 var(--sg-hue));
+  --sg-accent-ink: oklch(0.99 0.005 var(--sg-hue));
+  --sg-accent-wash: oklch(0.94 0.035 var(--sg-hue));
+
+  --sg-line: oklch(calc(0.915 + var(--sg-lift)) 0.005 100);
+  --sg-line-strong: oklch(calc(0.82 + var(--sg-lift)) 0.008 100);
+
+  --sg-syn-comment: oklch(0.58 0.01 100);
+
+  --sg-gradient-surface: none;
+  --sg-gradient-accent: none;
+
+  --sg-shadow-sm: 0 1px 2px oklch(0.2 0.01 100 / 0.06);
+  --sg-shadow-md: 0 4px 14px oklch(0.2 0.01 100 / 0.08);
+  --sg-shadow-lg: 0 12px 30px oklch(0.2 0.01 100 / 0.12);
 }
 
 :root[data-theme='dark'] {
@@ -187,7 +224,7 @@
  * attributes and show real palette colors without changing the whole app.
  */
 
-[data-theme='light'][data-syntax='ocean'] {
+:is([data-theme='light'], [data-theme='harnais'])[data-syntax='ocean'] {
   --sg-syn-comment: oklch(0.62 0.03 240);
   --sg-syn-keyword: oklch(0.48 0.16 265);
   --sg-syn-string: oklch(0.5 0.11 200);
@@ -207,7 +244,7 @@
   --sg-syn-attribute: oklch(0.76 0.12 300);
 }
 
-[data-theme='light'][data-syntax='agrume'] {
+:is([data-theme='light'], [data-theme='harnais'])[data-syntax='agrume'] {
   --sg-syn-comment: oklch(0.63 0.03 60);
   --sg-syn-keyword: oklch(0.52 0.17 25);
   --sg-syn-string: oklch(0.53 0.13 135);
@@ -227,7 +264,7 @@
   --sg-syn-attribute: oklch(0.76 0.14 350);
 }
 
-[data-theme='light'][data-syntax='foret'] {
+:is([data-theme='light'], [data-theme='harnais'])[data-syntax='foret'] {
   --sg-syn-comment: oklch(0.62 0.03 150);
   --sg-syn-keyword: oklch(0.47 0.13 165);
   --sg-syn-string: oklch(0.52 0.12 125);
@@ -251,7 +288,7 @@
  * Nearly monochrome: only strings use color; other roles vary by lightness. Useful when color
  * already conveys something else, such as diffs.
  */
-[data-theme='light'][data-syntax='sobre'] {
+:is([data-theme='light'], [data-theme='harnais'])[data-syntax='sobre'] {
   --sg-syn-comment: oklch(0.66 0.02 var(--sg-hue));
   --sg-syn-keyword: oklch(0.3 0.02 var(--sg-hue));
   --sg-syn-string: oklch(0.48 0.1 230);
@@ -271,7 +308,7 @@
   --sg-syn-attribute: oklch(0.72 0.04 var(--sg-hue));
 }
 
-[data-theme='light'][data-syntax='nuit'] {
+:is([data-theme='light'], [data-theme='harnais'])[data-syntax='nuit'] {
   --sg-syn-comment: oklch(0.63 0.03 300);
   --sg-syn-keyword: oklch(0.52 0.18 315);
   --sg-syn-string: oklch(0.5 0.11 205);
@@ -292,7 +329,7 @@
 }
 
 /* Blue-gray: one color family except contrasting properties. */
-[data-theme='light'][data-syntax='ardoise'] {
+:is([data-theme='light'], [data-theme='harnais'])[data-syntax='ardoise'] {
   --sg-syn-comment: oklch(0.6 0.02 250);
   --sg-syn-keyword: oklch(0.45 0.09 250);
   --sg-syn-string: oklch(0.5 0.09 175);
@@ -312,7 +349,7 @@
   --sg-syn-attribute: oklch(0.78 0.09 25);
 }
 
-[data-theme='light'][data-syntax='cerise'] {
+:is([data-theme='light'], [data-theme='harnais'])[data-syntax='cerise'] {
   --sg-syn-comment: oklch(0.63 0.03 350);
   --sg-syn-keyword: oklch(0.5 0.18 350);
   --sg-syn-string: oklch(0.52 0.12 155);
@@ -332,7 +369,7 @@
   --sg-syn-attribute: oklch(0.78 0.12 15);
 }
 
-[data-theme='light'][data-syntax='sable'] {
+:is([data-theme='light'], [data-theme='harnais'])[data-syntax='sable'] {
   --sg-syn-comment: oklch(0.6 0.03 85);
   --sg-syn-keyword: oklch(0.5 0.12 95);
   --sg-syn-string: oklch(0.52 0.11 175);
@@ -353,7 +390,7 @@
 }
 
 /* Single ink for nearly colorless code. */
-[data-theme='light'][data-syntax='encre'] {
+:is([data-theme='light'], [data-theme='harnais'])[data-syntax='encre'] {
   --sg-syn-comment: oklch(0.68 0.01 var(--sg-hue));
   --sg-syn-keyword: oklch(0.24 0.01 var(--sg-hue));
   --sg-syn-string: oklch(0.46 0.01 var(--sg-hue));
