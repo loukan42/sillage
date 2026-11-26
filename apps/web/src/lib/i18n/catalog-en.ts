@@ -3590,7 +3590,7 @@ export const en = {
   'syntax.theme.ocean': 'Ocean',
   'syntax.theme.forest': 'Forest',
   'theme.darkContrast': 'High contrast dark',
-  'theme.harnais': 'Harnais (sober light)',
+  'theme.harnais': 'Harnais (terminal)',
   'settings.reading.description': 'Conversation width and message reading comfort.',
   'settings.syntax.description': 'Applies to code in the thread, tool calls, diffs and the editor.',
   'settings.notifications.deviceScope': 'Specific to this device: enabling it here changes nothing elsewhere.',

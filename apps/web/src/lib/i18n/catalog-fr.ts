@@ -3581,7 +3581,7 @@ export const fr: Catalog = {
   'syntax.theme.ocean': 'Océan',
   'syntax.theme.forest': 'Forêt',
   'theme.darkContrast': 'Sombre contrasté',
-  'theme.harnais': 'Harnais (clair sobre)',
+  'theme.harnais': 'Harnais (terminal)',
   'settings.reading.description': "Largeur du fil et confort de lecture des messages.",
   'settings.syntax.description': "S'applique au code du fil, aux appels d'outils, aux diffs et à l'éditeur.",
   'settings.notifications.deviceScope': 'Propre à cet appareil : activer ici ne change rien sur les autres.',

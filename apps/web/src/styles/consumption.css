@@ -12,7 +12,8 @@
 }
 
 [data-theme='dark'] .consumption-viz,
-[data-theme='dark-contrast'] .consumption-viz {
+[data-theme='dark-contrast'] .consumption-viz,
+[data-theme='harnais'] .consumption-viz {
   --series-codex: #3987e5;
   --series-claude: #d95926;
   --series-opencode: #199e70;

@@ -15,7 +15,7 @@ export function AppearancePresets({ appearance, theme }: {
   theme: Theme
 }) {
   const t = useTranslate()
-  const light = theme === 'light' || theme === 'harnais'
+  const light = theme === 'light'
   const hue = appearance.values.hue
   return (
     <fieldset>

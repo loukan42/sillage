@@ -17,8 +17,7 @@
   --sg-message-contrast: 0.45;
 }
 
-:root[data-theme='light'],
-:root[data-theme='harnais'] {
+:root[data-theme='light'] {
   --sg-hue: 318;
 
   /*
@@ -87,43 +86,8 @@
   --sg-shadow-lg: 0 12px 32px oklch(0.3 0.08 var(--sg-hue) / 0.16);
 }
 
-/*
- * Harnais: sober, light, almost neutral. Surfaces are warm grays that ignore the hue and tint
- * sliders (only the accent follows `--sg-hue`, blue by default), text is near-black, status colors
- * are shared with the light theme. Flat: no gradients, light shadows. The light block above
- * supplies what is theme-independent (reading comfort, syntax palette, status colors).
- */
+:root[data-theme='dark'],
 :root[data-theme='harnais'] {
-  --sg-hue: 264;
-
-  --sg-canvas: oklch(calc(0.972 + var(--sg-lift)) 0.003 100);
-  --sg-surface: oklch(calc(0.995 + var(--sg-lift)) 0.002 100);
-  --sg-surface-high: oklch(calc(0.955 + var(--sg-lift)) 0.004 100);
-  --sg-sunken: oklch(calc(0.94 + var(--sg-lift)) 0.005 100);
-
-  --sg-ink: oklch(0.2 0.004 100);
-  --sg-ink-soft: oklch(0.4 0.006 100);
-  --sg-ink-faint: oklch(0.5 0.008 100);
-
-  --sg-accent: oklch(0.52 0.19 var(--sg-hue));
-  --sg-accent-hover: oklch(0.46 0.19 var(--sg-hue));
-  --sg-accent-ink: oklch(0.99 0.005 var(--sg-hue));
-  --sg-accent-wash: oklch(0.94 0.035 var(--sg-hue));
-
-  --sg-line: oklch(calc(0.915 + var(--sg-lift)) 0.005 100);
-  --sg-line-strong: oklch(calc(0.82 + var(--sg-lift)) 0.008 100);
-
-  --sg-syn-comment: oklch(0.58 0.01 100);
-
-  --sg-gradient-surface: none;
-  --sg-gradient-accent: none;
-
-  --sg-shadow-sm: 0 1px 2px oklch(0.2 0.01 100 / 0.06);
-  --sg-shadow-md: 0 4px 14px oklch(0.2 0.01 100 / 0.08);
-  --sg-shadow-lg: 0 12px 30px oklch(0.2 0.01 100 / 0.12);
-}
-
-:root[data-theme='dark'] {
   --sg-hue: 318;
 
   --sg-canvas: oklch(calc(0.168 + var(--sg-lift)) calc(0.055 * var(--sg-tint)) var(--sg-hue));
@@ -170,6 +134,66 @@
   --sg-shadow-sm: 0 1px 2px oklch(0.05 0.03 var(--sg-hue) / 0.5);
   --sg-shadow-md: 0 4px 20px oklch(0.05 0.03 var(--sg-hue) / 0.55);
   --sg-shadow-lg: 0 16px 40px oklch(0.05 0.03 var(--sg-hue) / 0.65);
+}
+
+/*
+ * Harnais: terminal look. Dark phosphor-green on near-black, monospace everywhere, square corners,
+ * flat (no gradients or shadows). Starts from the dark theme (merged selector below) and overrides
+ * surfaces, ink and accent. `--sg-hue` still drives the accent: 148 = green phosphor, ~75 = amber,
+ * ~200 = cyan. Surfaces ignore hue and tint so the background stays terminal-black.
+ */
+:root[data-theme='harnais'] {
+  color-scheme: dark;
+  --sg-hue: 148;
+  --sg-read-size: 0.875;
+  --sg-read-leading: 1.6;
+  --sg-read-softness: 0;
+
+  --font-sans: 'JetBrains Mono', 'Cascadia Mono', 'Cascadia Code', Consolas, 'SF Mono', Menlo, ui-monospace, monospace;
+  --font-mono: 'JetBrains Mono', 'Cascadia Mono', 'Cascadia Code', Consolas, 'SF Mono', Menlo, ui-monospace, monospace;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  font-variant-ligatures: none;
+
+  --sg-canvas: oklch(calc(0.15 + var(--sg-lift)) 0.012 150);
+  --sg-surface: oklch(calc(0.185 + var(--sg-lift)) 0.014 150);
+  --sg-surface-high: oklch(calc(0.235 + var(--sg-lift)) 0.016 150);
+  --sg-sunken: oklch(calc(0.12 + var(--sg-lift)) 0.01 150);
+
+  --sg-ink: oklch(0.92 0.035 150);
+  --sg-ink-soft: oklch(0.76 0.055 150);
+  --sg-ink-faint: oklch(0.64 0.055 150);
+
+  --sg-accent: oklch(0.82 0.2 var(--sg-hue));
+  --sg-accent-hover: oklch(0.89 0.19 var(--sg-hue));
+  --sg-accent-ink: oklch(0.15 0.03 var(--sg-hue));
+  --sg-accent-wash: oklch(0.3 0.07 var(--sg-hue));
+
+  --sg-line: oklch(calc(0.3 + var(--sg-lift)) 0.03 150);
+  --sg-line-strong: oklch(calc(0.46 + var(--sg-lift)) 0.05 150);
+
+  --sg-positive: oklch(0.82 0.18 150);
+  --sg-caution: oklch(0.83 0.16 80);
+  --sg-critical: oklch(0.72 0.2 25);
+  --sg-loop: oklch(0.8 0.12 205);
+
+  --sg-gradient-surface: none;
+  --sg-gradient-accent: none;
+
+  --sg-shadow-sm: none;
+  --sg-shadow-md: 0 0 0 1px var(--sg-line-strong);
+  --sg-shadow-lg: 0 0 0 1px var(--sg-line-strong);
+}
+
+:root[data-theme='harnais'] ::selection {
+  background: var(--sg-accent);
+  color: var(--sg-accent-ink);
+}
+
+:root[data-theme='harnais'] {
+  caret-color: var(--sg-accent);
 }
 
 /* High contrast: strictly neutral surfaces, no gradients or shadows. */
@@ -224,7 +248,7 @@
  * attributes and show real palette colors without changing the whole app.
  */
 
-:is([data-theme='light'], [data-theme='harnais'])[data-syntax='ocean'] {
+[data-theme='light'][data-syntax='ocean'] {
   --sg-syn-comment: oklch(0.62 0.03 240);
   --sg-syn-keyword: oklch(0.48 0.16 265);
   --sg-syn-string: oklch(0.5 0.11 200);
@@ -234,7 +258,7 @@
   --sg-syn-attribute: oklch(0.5 0.13 300);
 }
 
-[data-theme='dark'][data-syntax='ocean'] {
+:is([data-theme='dark'], [data-theme='harnais'])[data-syntax='ocean'] {
   --sg-syn-comment: oklch(0.58 0.03 240);
   --sg-syn-keyword: oklch(0.76 0.13 265);
   --sg-syn-string: oklch(0.8 0.1 200);
@@ -244,7 +268,7 @@
   --sg-syn-attribute: oklch(0.76 0.12 300);
 }
 
-:is([data-theme='light'], [data-theme='harnais'])[data-syntax='agrume'] {
+[data-theme='light'][data-syntax='agrume'] {
   --sg-syn-comment: oklch(0.63 0.03 60);
   --sg-syn-keyword: oklch(0.52 0.17 25);
   --sg-syn-string: oklch(0.53 0.13 135);
@@ -254,7 +278,7 @@
   --sg-syn-attribute: oklch(0.5 0.16 350);
 }
 
-[data-theme='dark'][data-syntax='agrume'] {
+:is([data-theme='dark'], [data-theme='harnais'])[data-syntax='agrume'] {
   --sg-syn-comment: oklch(0.6 0.03 60);
   --sg-syn-keyword: oklch(0.75 0.15 25);
   --sg-syn-string: oklch(0.8 0.13 135);
@@ -264,7 +288,7 @@
   --sg-syn-attribute: oklch(0.76 0.14 350);
 }
 
-:is([data-theme='light'], [data-theme='harnais'])[data-syntax='foret'] {
+[data-theme='light'][data-syntax='foret'] {
   --sg-syn-comment: oklch(0.62 0.03 150);
   --sg-syn-keyword: oklch(0.47 0.13 165);
   --sg-syn-string: oklch(0.52 0.12 125);
@@ -274,7 +298,7 @@
   --sg-syn-attribute: oklch(0.52 0.14 40);
 }
 
-[data-theme='dark'][data-syntax='foret'] {
+:is([data-theme='dark'], [data-theme='harnais'])[data-syntax='foret'] {
   --sg-syn-comment: oklch(0.58 0.03 150);
   --sg-syn-keyword: oklch(0.78 0.12 165);
   --sg-syn-string: oklch(0.82 0.12 125);
@@ -288,7 +312,7 @@
  * Nearly monochrome: only strings use color; other roles vary by lightness. Useful when color
  * already conveys something else, such as diffs.
  */
-:is([data-theme='light'], [data-theme='harnais'])[data-syntax='sobre'] {
+[data-theme='light'][data-syntax='sobre'] {
   --sg-syn-comment: oklch(0.66 0.02 var(--sg-hue));
   --sg-syn-keyword: oklch(0.3 0.02 var(--sg-hue));
   --sg-syn-string: oklch(0.48 0.1 230);
@@ -298,7 +322,7 @@
   --sg-syn-attribute: oklch(0.45 0.05 var(--sg-hue));
 }
 
-[data-theme='dark'][data-syntax='sobre'] {
+:is([data-theme='dark'], [data-theme='harnais'])[data-syntax='sobre'] {
   --sg-syn-comment: oklch(0.56 0.02 var(--sg-hue));
   --sg-syn-keyword: oklch(0.92 0.01 var(--sg-hue));
   --sg-syn-string: oklch(0.78 0.09 230);
@@ -308,7 +332,7 @@
   --sg-syn-attribute: oklch(0.72 0.04 var(--sg-hue));
 }
 
-:is([data-theme='light'], [data-theme='harnais'])[data-syntax='nuit'] {
+[data-theme='light'][data-syntax='nuit'] {
   --sg-syn-comment: oklch(0.63 0.03 300);
   --sg-syn-keyword: oklch(0.52 0.18 315);
   --sg-syn-string: oklch(0.5 0.11 205);
@@ -318,7 +342,7 @@
   --sg-syn-attribute: oklch(0.52 0.15 340);
 }
 
-[data-theme='dark'][data-syntax='nuit'] {
+:is([data-theme='dark'], [data-theme='harnais'])[data-syntax='nuit'] {
   --sg-syn-comment: oklch(0.59 0.03 300);
   --sg-syn-keyword: oklch(0.78 0.15 315);
   --sg-syn-string: oklch(0.8 0.1 205);
@@ -329,7 +353,7 @@
 }
 
 /* Blue-gray: one color family except contrasting properties. */
-:is([data-theme='light'], [data-theme='harnais'])[data-syntax='ardoise'] {
+[data-theme='light'][data-syntax='ardoise'] {
   --sg-syn-comment: oklch(0.6 0.02 250);
   --sg-syn-keyword: oklch(0.45 0.09 250);
   --sg-syn-string: oklch(0.5 0.09 175);
@@ -339,7 +363,7 @@
   --sg-syn-attribute: oklch(0.5 0.1 25);
 }
 
-[data-theme='dark'][data-syntax='ardoise'] {
+:is([data-theme='dark'], [data-theme='harnais'])[data-syntax='ardoise'] {
   --sg-syn-comment: oklch(0.58 0.02 250);
   --sg-syn-keyword: oklch(0.8 0.07 250);
   --sg-syn-string: oklch(0.82 0.08 175);
@@ -349,7 +373,7 @@
   --sg-syn-attribute: oklch(0.78 0.09 25);
 }
 
-:is([data-theme='light'], [data-theme='harnais'])[data-syntax='cerise'] {
+[data-theme='light'][data-syntax='cerise'] {
   --sg-syn-comment: oklch(0.63 0.03 350);
   --sg-syn-keyword: oklch(0.5 0.18 350);
   --sg-syn-string: oklch(0.52 0.12 155);
@@ -359,7 +383,7 @@
   --sg-syn-attribute: oklch(0.52 0.14 15);
 }
 
-[data-theme='dark'][data-syntax='cerise'] {
+:is([data-theme='dark'], [data-theme='harnais'])[data-syntax='cerise'] {
   --sg-syn-comment: oklch(0.6 0.03 350);
   --sg-syn-keyword: oklch(0.76 0.15 350);
   --sg-syn-string: oklch(0.82 0.12 155);
@@ -369,7 +393,7 @@
   --sg-syn-attribute: oklch(0.78 0.12 15);
 }
 
-:is([data-theme='light'], [data-theme='harnais'])[data-syntax='sable'] {
+[data-theme='light'][data-syntax='sable'] {
   --sg-syn-comment: oklch(0.6 0.03 85);
   --sg-syn-keyword: oklch(0.5 0.12 95);
   --sg-syn-string: oklch(0.52 0.11 175);
@@ -379,7 +403,7 @@
   --sg-syn-attribute: oklch(0.52 0.15 20);
 }
 
-[data-theme='dark'][data-syntax='sable'] {
+:is([data-theme='dark'], [data-theme='harnais'])[data-syntax='sable'] {
   --sg-syn-comment: oklch(0.58 0.03 85);
   --sg-syn-keyword: oklch(0.8 0.11 95);
   --sg-syn-string: oklch(0.82 0.1 175);
@@ -390,7 +414,7 @@
 }
 
 /* Single ink for nearly colorless code. */
-:is([data-theme='light'], [data-theme='harnais'])[data-syntax='encre'] {
+[data-theme='light'][data-syntax='encre'] {
   --sg-syn-comment: oklch(0.68 0.01 var(--sg-hue));
   --sg-syn-keyword: oklch(0.24 0.01 var(--sg-hue));
   --sg-syn-string: oklch(0.46 0.01 var(--sg-hue));
@@ -400,7 +424,7 @@
   --sg-syn-attribute: oklch(0.4 0.01 var(--sg-hue));
 }
 
-[data-theme='dark'][data-syntax='encre'] {
+:is([data-theme='dark'], [data-theme='harnais'])[data-syntax='encre'] {
   --sg-syn-comment: oklch(0.54 0.01 var(--sg-hue));
   --sg-syn-keyword: oklch(0.95 0.01 var(--sg-hue));
   --sg-syn-string: oklch(0.74 0.01 var(--sg-hue));
