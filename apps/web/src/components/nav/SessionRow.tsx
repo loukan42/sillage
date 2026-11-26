@@ -20,6 +20,7 @@ import { isUnread } from '../../lib/reads'
 import { buildSidebarSignals, presentSignal } from '../../lib/signals'
 import { AgentIcon } from '../AgentIcon'
 import { SignalDot } from '../chat/Signals'
+import { SessionGitTags } from '../SessionGitTags'
 import { ProjectAvatar } from '../ProjectAvatar'
 import { SessionPreview } from '../SessionPreview'
 import { ContextMenu, ContextMenuItem, ContextMenuSeparator, Menu, MenuItem, MenuSeparator, cx } from '../ui'
@@ -130,10 +131,16 @@ export function SessionRow({
             onDoubleClick={event => { event.preventDefault(); if (conversation.isOwner) setEditing(true) }}
             className="sidebar-session-link">
             <AgentIcon agent={conversation.agent} size={16} />
-            {project === undefined ? <span className="sidebar-session-title">{conversation.title}</span> : (
+            {project === undefined ? (
               <span className="sidebar-session-text">
                 <span className="sidebar-session-title">{conversation.title}</span>
-                <span className="sidebar-session-project">{project ? <ProjectAvatar project={project} className="size-3" /> : null}<span>{project?.name ?? t('discussions.title')}</span></span>
+                <SessionGitTags conversation={conversation} />
+              </span>
+            ) : (
+              <span className="sidebar-session-text">
+                <span className="sidebar-session-title">{conversation.title}</span>
+                <span className="sidebar-session-project">{project ? <ProjectAvatar project={project} className="size-4" /> : null}<span>{project?.name ?? t('discussions.title')}</span></span>
+                <SessionGitTags conversation={conversation} />
               </span>
             )}
             {/* The card number stays visible: it tells which board work a session carries. The preview names it. */}
