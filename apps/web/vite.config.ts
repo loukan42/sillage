@@ -13,12 +13,18 @@ const SERVER_PORT = process.env.SILLAGE_PORT ?? '7317'
  */
 const DESKTOP_PROFILE = process.env.SILLAGE_DEV_PROFILE === 'desktop'
 const apiOrigin = `http://127.0.0.1:${SERVER_PORT}`
+// Session opened by the desktop-profile server for this launch (see scripts/dev-desktop.mjs).
+const devSession = process.env.SILLAGE_DEV_SESSION
 const asApiOrigin: Pick<ProxyOptions, 'changeOrigin' | 'configure'> = {
   changeOrigin: DESKTOP_PROFILE,
   configure: DESKTOP_PROFILE
     ? (proxy) => {
         const rewrite = (request: { getHeader: (name: string) => unknown; setHeader: (name: string, value: string) => void }) => {
           if (request.getHeader('origin')) request.setHeader('origin', apiOrigin)
+          const cookie = String(request.getHeader('cookie') ?? '')
+          if (devSession && !cookie.includes('sillage_session=')) {
+            request.setHeader('cookie', `${cookie ? `${cookie}; ` : ''}sillage_session=${devSession}`)
+          }
         }
         proxy.on('proxyReq', rewrite)
         proxy.on('proxyReqWs', rewrite)
