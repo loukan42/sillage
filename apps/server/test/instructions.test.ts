@@ -230,3 +230,26 @@ test('response language follows the user even without MCP or stored project inst
     assert.ok(appendix(mode, false)?.includes(content), 'User preferences are preserved verbatim')
   }
 })
+
+test('un projet peut ne pas hériter des instructions globales', async (t) => {
+  const { app, project, appendix, db } = await harness(t)
+  await app.inject({ method: 'PUT', url: '/api/instructions', payload: { content: '- Règle globale.' } })
+  await app.inject({ method: 'PATCH', url: '/api/projects/project/instructions', payload: { content: '- Règle du projet.' } })
+
+  // Inherits by default, for every existing project.
+  assert.equal((await project()).inheritGlobal, true)
+  assert.match(appendix('sillage') ?? '', /Règle globale/)
+
+  const off = await app.inject({ method: 'PATCH', url: '/api/projects/project/instructions', payload: { inheritGlobal: false } })
+  assert.equal(off.statusCode, 200, off.body)
+  assert.equal(off.json<ProjectInstructionsDto>().inheritGlobal, false)
+  assert.equal((await project()).inheritGlobal, false)
+
+  const without = instructionsAppendix(db, { projectId: 'project', mode: 'sillage', sillageMcp: true, inheritGlobal: false }) ?? ''
+  assert.doesNotMatch(without, /Règle globale/)
+  assert.doesNotMatch(without, /For all projects/)
+  assert.match(without, /For this project\n\n- Règle du projet\./)
+
+  const back = await app.inject({ method: 'PATCH', url: '/api/projects/project/instructions', payload: { inheritGlobal: true } })
+  assert.equal(back.json<ProjectInstructionsDto>().inheritGlobal, true)
+})

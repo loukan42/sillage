@@ -114,13 +114,15 @@ interface AppendixInput {
   mode: InstructionsMode
   /** Whether agents have the MCP server's SILLAGE.md tools available. */
   sillageMcp: boolean
+  /** False: the project follows only its own instructions, the global section is left out. Default true. */
+  inheritGlobal?: boolean
   /** False when the project turned the Instructions tool family off: the tools are not named. */
   instructionsTools?: boolean
 }
 
 /** User instructions and response-language guidance added to system prompts. Include tool reminders even when both instruction sections are empty: agents need to learn they can maintain instructions, and MCP tools may not load immediately. */
 export function instructionsAppendix(db: Db, input: AppendixInput): string | null {
-  const global = readInstructions(db, null)?.content.trim() ?? ''
+  const global = input.inheritGlobal === false ? '' : (readInstructions(db, null)?.content.trim() ?? '')
   const project =
     input.projectId && input.mode === 'sillage' ? (readInstructions(db, input.projectId)?.content.trim() ?? '') : ''
 

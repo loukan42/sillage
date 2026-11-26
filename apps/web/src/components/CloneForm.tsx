@@ -7,7 +7,10 @@ import { GITHUB_HOST, useGitCredentials } from '../lib/git-credentials'
 import { translateError, useTranslate } from '../lib/i18n'
 import { useCloneJob, useStartClone } from '../lib/projects'
 import {
+  InheritGlobalSelect,
   InstructionsModeSelect,
+  inheritGlobalField,
+  useInheritGlobalChoice,
   instructionsModeField,
   useInstructionsModeChoice,
 } from './instructions/Instructions'
@@ -41,6 +44,7 @@ export function CloneForm() {
   const [folderPaths, setFolderPaths] = useState<string[]>([])
   const [visibility, setVisibility] = useState<'private' | 'shared'>('private')
   const [instructionsMode, setInstructionsMode] = useInstructionsModeChoice()
+  const [inheritGlobal, setInheritGlobal] = useInheritGlobalChoice()
   const [jobId, setJobId] = useState<string | null>(null)
 
   const startClone = useStartClone()
@@ -92,6 +96,7 @@ export function CloneForm() {
         folderPaths,
         visibility,
         ...instructionsModeField(instructionsMode),
+        ...inheritGlobalField(inheritGlobal),
       },
       { onSuccess: (created) => setJobId(created.id) },
     )
@@ -195,6 +200,7 @@ export function CloneForm() {
         />
       ) : null}
       <InstructionsModeSelect value={instructionsMode} onChange={setInstructionsMode} />
+      <InheritGlobalSelect value={inheritGlobal} onChange={setInheritGlobal} />
 
       {job?.error ? (
         <Banner>

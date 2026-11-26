@@ -206,6 +206,14 @@ export function ProjectInstructions({ projectId }: { projectId: string }) {
     <div className="flex flex-col gap-4">
       <HowItWorks items={INSTRUCTIONS_HELP} />
 
+      {data.canEdit ? (
+        <InheritGlobalSelect
+          value={data.inheritGlobal}
+          disabled={update.isPending}
+          onChange={(inheritGlobal) => update.mutate({ inheritGlobal })}
+        />
+      ) : null}
+
       {data.mode === 'repo' && data.repoFiles.length > 0 && data.canEdit ? (
         <div className="flex flex-col gap-2 rounded-md border border-line bg-sunken px-3 py-2.5 text-sm">
           <p className="text-ink-soft">{t('instructions.migrate.prompt', { files: fileNames })}</p>
@@ -409,4 +417,43 @@ export function InstructionsModeSelect({
 /** API value: omit for auto. */
 export function instructionsModeField(choice: InstructionsModeChoice) {
   return choice === 'auto' ? {} : { instructionsMode: choice }
+}
+
+/**
+ * Whether a project also receives the global instructions. The default, inheriting, is what every
+ * project did before the option existed; "own instructions only" is for a project that must not be
+ * shaped by rules written for the others.
+ */
+export function InheritGlobalSelect({
+  value,
+  onChange,
+  disabled,
+}: {
+  value: boolean
+  onChange: (value: boolean) => void
+  disabled?: boolean
+}) {
+  const t = useTranslate()
+  return (
+    <Select
+      label={t('instructions.inherit')}
+      value={value ? 'yes' : 'no'}
+      disabled={disabled}
+      onChange={(next: 'yes' | 'no') => onChange(next === 'yes')}
+      options={[
+        { value: 'yes', label: t('instructions.inherit.yes'), hint: t('instructions.inherit.yes.hint') },
+        { value: 'no', label: t('instructions.inherit.no'), hint: t('instructions.inherit.no.hint') },
+      ]}
+    />
+  )
+}
+
+/** Creation form state for the inheritance choice; true is the default. */
+export function useInheritGlobalChoice(): [boolean, (next: boolean) => void] {
+  return useState(true)
+}
+
+/** API value: omitted when inheriting, as the server's default. */
+export function inheritGlobalField(inherit: boolean) {
+  return inherit ? {} : { inheritGlobalInstructions: false }
 }

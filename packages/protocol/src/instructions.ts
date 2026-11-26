@@ -53,6 +53,8 @@ export interface ProjectInstructionsDto extends InstructionsDto {
   mode: InstructionsMode
   /** False if the mode was never chosen and was just inferred from the directory. */
   modeChosen: boolean
+  /** Sessions of the project also receive the global instructions. */
+  inheritGlobal: boolean
   /** Instruction files at the workspace root, read verbatim. */
   repoFiles: RepoInstructionFileDto[]
 }
@@ -65,6 +67,7 @@ export const updateProjectInstructionsBodySchema = z
   .object({
     mode: instructionsModeSchema,
     content: z.string().max(MAX_INSTRUCTIONS_CHARS),
+    inheritGlobal: z.boolean(),
   })
   .partial()
 

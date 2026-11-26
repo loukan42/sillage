@@ -1,0 +1,1 @@
+ALTER TABLE `projects` ADD `inherit_global_instructions` integer DEFAULT true NOT NULL;

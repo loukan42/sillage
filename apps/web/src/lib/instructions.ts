@@ -58,7 +58,7 @@ export function useInstructionsPlace(projectId: string | undefined): Instruction
 export function useUpdateProjectInstructions(projectId: string) {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: (body: { mode?: InstructionsMode; content?: string }) =>
+    mutationFn: (body: { mode?: InstructionsMode; content?: string; inheritGlobal?: boolean }) =>
       api.patch<ProjectInstructionsDto>(`/api/projects/${projectId}/instructions`, body),
     onSuccess: (data) => {
       queryClient.setQueryData(projectKey(projectId), data)

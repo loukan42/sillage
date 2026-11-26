@@ -998,7 +998,7 @@ export class SessionManager {
     const instructions = () => {
       if (conversation.projectId === null) return null
       const project = this.db
-        .select({ instructionsMode: projects.instructionsMode, workspacePath: projects.workspacePath, memoryMode: projects.memoryMode })
+        .select({ instructionsMode: projects.instructionsMode, workspacePath: projects.workspacePath, memoryMode: projects.memoryMode, inheritGlobal: projects.inheritGlobalInstructions })
         .from(projects)
         .where(eq(projects.id, conversation.projectId))
         .get()
@@ -1120,6 +1120,7 @@ export class SessionManager {
           instructionsAppendix(this.db, {
             projectId: conversation.projectId,
             mode: instructions()?.mode ?? 'repo',
+            inheritGlobal: instructions()?.inheritGlobal ?? true,
             sillageMcp,
             instructionsTools: families?.instructions !== false,
           }),

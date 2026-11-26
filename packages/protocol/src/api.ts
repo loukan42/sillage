@@ -115,6 +115,8 @@ const projectCreationFields = {
   color: z.string().regex(/^#[0-9a-fA-F]{6}$/).nullable().default(null),
   /** Absent: the repository if it already contains `AGENTS.md` or `CLAUDE.md`; otherwise Sillage. */
   instructionsMode: instructionsModeSchema.optional(),
+  /** Absent: true. False keeps the global instructions out of this project's sessions. */
+  inheritGlobalInstructions: z.boolean().optional(),
   /** Absent: the account default. */
   memoryMode: memoryModeSchema.optional(),
 }
@@ -233,6 +235,8 @@ export interface ProjectDto {
   defaultConfig: ProjectAgentDefaults
   /** Null for projects predating the setting: resolve the mode from the directory. */
   instructionsMode: InstructionsMode | null
+  /** Sessions also receive the global instructions. */
+  inheritGlobalInstructions: boolean
   /** Git checkpoints per turn (see server-side `checkpoints.ts`). */
   turnCheckpoints: boolean
   /** Sessions may reach the account's other projects (see `projects.crossProjects`). */

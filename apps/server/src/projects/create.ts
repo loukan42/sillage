@@ -53,6 +53,7 @@ export const insertProject = async (
     visibility: 'private' | 'shared'
     color: string | null
     instructionsMode: InstructionsMode | undefined
+    inheritGlobalInstructions?: boolean
     memoryMode?: MemoryMode
   },
   folderPaths: string[] = [],
@@ -74,6 +75,7 @@ export const insertProject = async (
         : repoInstructionFiles(fields.workspacePath).length > 0
           ? 'repo'
           : 'sillage'),
+    inheritGlobalInstructions: fields.inheritGlobalInstructions ?? true,
     memoryMode: fields.memoryMode ?? defaults.memoryMode,
     ownerId,
     defaultConfig: null,
@@ -107,6 +109,7 @@ export async function createProject(ctx: AppContext, ownerId: string, input: unk
     visibility: body.visibility,
     color: body.color,
     instructionsMode: body.instructionsMode,
+    inheritGlobalInstructions: body.inheritGlobalInstructions,
     memoryMode: body.memoryMode,
   }, folderPaths)
 }

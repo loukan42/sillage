@@ -54,6 +54,7 @@ export function registerInstructionRoutes(app: FastifyInstance, ctx: AppContext)
       canEdit: canWriteScope(user, project),
       mode: resolveInstructionsMode(project),
       modeChosen: project.instructionsMode !== null,
+      inheritGlobal: project.inheritGlobalInstructions,
       repoFiles: await readRepoInstructionFiles(project.workspacePath),
     }
   }
@@ -88,6 +89,10 @@ export function registerInstructionRoutes(app: FastifyInstance, ctx: AppContext)
     if (mode && mode !== project.instructionsMode) {
       ctx.db.update(projects).set({ instructionsMode: mode }).where(eq(projects.id, project.id)).run()
       project = { ...project, instructionsMode: mode }
+    }
+    if (body.inheritGlobal !== undefined && body.inheritGlobal !== project.inheritGlobalInstructions) {
+      ctx.db.update(projects).set({ inheritGlobalInstructions: body.inheritGlobal }).where(eq(projects.id, project.id)).run()
+      project = { ...project, inheritGlobalInstructions: body.inheritGlobal }
     }
     if (body.content !== undefined) writeInstructions(ctx.db, project.id, body.content, user.id)
     return projectDto(project, user)

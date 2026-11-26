@@ -80,6 +80,7 @@ export const startCloneBodySchema = z.object({
     .default(null),
   /** Absent: infer from the cloned repository, as for an existing directory. */
   instructionsMode: instructionsModeSchema.optional(),
+  inheritGlobalInstructions: z.boolean().optional(),
 })
 
 export interface CloneJobDto {

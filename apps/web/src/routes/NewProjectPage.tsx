@@ -18,7 +18,10 @@ import { SampleProjectForm } from '../components/SampleProjectForm'
 import { NewProjectFolders } from '../components/ProjectFolders'
 import { PathField } from '../components/PathField'
 import {
+  InheritGlobalSelect,
   InstructionsModeSelect,
+  inheritGlobalField,
+  useInheritGlobalChoice,
   instructionsModeField,
   useInstructionsModeChoice,
 } from '../components/instructions/Instructions'
@@ -149,6 +152,7 @@ export function NewFolderForm({ initialName = '', onCreate, children, pending = 
   const [folderPaths, setFolderPaths] = useState<string[]>([])
   const [visibility, setVisibility] = useState<Visibility>('private')
   const [instructionsMode, setInstructionsMode] = useInstructionsModeChoice()
+  const [inheritGlobal, setInheritGlobal] = useInheritGlobalChoice()
 
   // Settings arrive after first render: apply the remembered directory only to
   // an empty field, never over user input.
@@ -170,6 +174,7 @@ export function NewFolderForm({ initialName = '', onCreate, children, pending = 
         folderPaths,
         visibility,
         ...instructionsModeField(instructionsMode),
+        ...inheritGlobalField(inheritGlobal),
       }
     if (onCreate) return onCreate(input)
     createProject.mutate(input, {
@@ -219,6 +224,7 @@ export function NewFolderForm({ initialName = '', onCreate, children, pending = 
         />
       ) : null}
       <InstructionsModeSelect value={instructionsMode} onChange={setInstructionsMode} />
+      <InheritGlobalSelect value={inheritGlobal} onChange={setInheritGlobal} />
       {children}
       {externalError || error ? <Banner>{externalError ?? error}</Banner> : null}
       <Button type="submit" disabled={pending || createProject.isPending} className="self-start">
@@ -241,11 +247,12 @@ function ExistingFolderForm() {
   const [folderPaths, setFolderPaths] = useState<string[]>([])
   const [visibility, setVisibility] = useState<Visibility>('private')
   const [instructionsMode, setInstructionsMode] = useInstructionsModeChoice()
+  const [inheritGlobal, setInheritGlobal] = useInheritGlobalChoice()
 
   const submit = (event: FormEvent) => {
     event.preventDefault()
     createProject.mutate(
-      { name: name.trim(), workspacePath, folderPaths, visibility, ...instructionsModeField(instructionsMode) },
+      { name: name.trim(), workspacePath, folderPaths, visibility, ...instructionsModeField(instructionsMode), ...inheritGlobalField(inheritGlobal) },
       {
         onSuccess: (project) => navigate(`/p/${project.id}/c/new`),
       },
@@ -282,6 +289,7 @@ function ExistingFolderForm() {
         />
       ) : null}
       <InstructionsModeSelect value={instructionsMode} onChange={setInstructionsMode} />
+      <InheritGlobalSelect value={inheritGlobal} onChange={setInheritGlobal} />
       {error ? <Banner>{error}</Banner> : null}
       <Button type="submit" disabled={createProject.isPending} className="self-start">
         {createProject.isPending ? t('projects.create.pending') : t('projects.create.submit')}

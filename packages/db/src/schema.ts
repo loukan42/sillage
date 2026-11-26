@@ -88,6 +88,12 @@ export const projects = sqliteTable(
      */
     instructionsMode: text('instructions_mode').$type<InstructionsMode>(),
     /**
+     * Whether sessions of this project also receive the global instructions ("For all projects").
+     * True by default and for every existing project; turn off for a project that must follow only
+     * its own rules.
+     */
+    inheritGlobalInstructions: integer('inherit_global_instructions', { mode: 'boolean' }).notNull().default(true),
+    /**
      * Capture workspace state before and after every turn (hidden git refs) to show what the
      * turn changed and allow restoring it. Enabled by default; disable for repositories so
      * large that capture noticeably delays sending a message.

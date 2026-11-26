@@ -152,6 +152,7 @@ export function registerProjectRoutes(
           conversationCount,
           defaultConfig: readProjectDefaults(project.defaultConfig),
           instructionsMode: project.instructionsMode,
+          inheritGlobalInstructions: project.inheritGlobalInstructions,
           turnCheckpoints: project.turnCheckpoints,
           crossProjects: project.crossProjects,
           agentTools: readProjectAgentTools(project.agentTools),
@@ -270,6 +271,7 @@ export function registerProjectRoutes(
           visibility: body.visibility,
           color: body.color,
           instructionsMode: body.instructionsMode,
+          inheritGlobalInstructions: body.inheritGlobalInstructions,
         }, folderPaths)
         return row.id
       },
