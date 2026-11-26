@@ -1,7 +1,7 @@
 import { conversationPath } from '@sillage/protocol'
 import { ProjectMemory } from './ProjectMemory'
 import * as Dialog from '@radix-ui/react-dialog'
-import { Eye, FileText, Pencil, X } from 'lucide-react'
+import { Eye, FileText, ListTree, Pencil, X } from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import {
@@ -25,6 +25,7 @@ import {
   useWriteRepoInstructions,
 } from '../../lib/instructions'
 import { Markdown } from '../chat/Markdown'
+import { InstructionSections } from './InstructionSections'
 import { HowItWorks, INSTRUCTIONS_HELP } from './HowItWorks'
 import { InstructionsSummary } from './InstructionsPlace'
 import { Banner, Button, ConfirmDialog, IconButton, Select, cx } from '../ui'
@@ -54,7 +55,8 @@ export function MarkdownEditor({
 }) {
   const t = useTranslate()
   const [draft, setDraft] = useState<string | null>(null)
-  const [preview, setPreview] = useState(!canEdit)
+  const [view, setView] = useState<'write' | 'themes' | 'preview'>(canEdit ? 'write' : 'preview')
+  const preview = view === 'preview'
   const text = draft ?? value
   const dirty = draft !== null && draft !== value
 
@@ -67,19 +69,23 @@ export function MarkdownEditor({
     <div className="flex flex-col gap-2">
       {canEdit ? (
         <div className="flex gap-1 self-end rounded-lg bg-sunken p-1">
-          {[false, true].map((on) => (
+          {([
+            { id: 'write', icon: <Pencil size={13} />, label: t('board.editor.write') },
+            { id: 'themes', icon: <ListTree size={13} />, label: t('instructions.view.themes') },
+            { id: 'preview', icon: <Eye size={13} />, label: t('board.editor.preview') },
+          ] as const).map((option) => (
             <button
-              key={String(on)}
+              key={option.id}
               type="button"
-              aria-pressed={preview === on}
-              onClick={() => setPreview(on)}
+              aria-pressed={view === option.id}
+              onClick={() => setView(option.id)}
               className={cx(
                 'flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs',
-                preview === on ? 'surface text-ink shadow-sm' : 'text-ink-faint hover:text-ink',
+                view === option.id ? 'surface text-ink shadow-sm' : 'text-ink-faint hover:text-ink',
               )}
             >
-              {on ? <Eye size={13} /> : <Pencil size={13} />}
-              {t(on ? 'board.editor.preview' : 'board.editor.write')}
+              {option.icon}
+              {option.label}
             </button>
           ))}
         </div>
@@ -93,6 +99,8 @@ export function MarkdownEditor({
             <p className="text-ink-faint">{t('instructions.empty')}</p>
           )}
         </div>
+      ) : view === 'themes' ? (
+        <InstructionSections value={text} canEdit={canEdit} onChange={setDraft} />
       ) : (
         <textarea
           value={text}
